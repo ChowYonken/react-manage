@@ -1,18 +1,13 @@
 import { configureStore } from '@reduxjs/toolkit'
-import userSlice from './modules/userSlice'
-import storage from 'redux-persist/lib/storage' // 默认使用localStorage
+import userSlice, { persistConfigUser } from './modules/userSlice'
+import tagsViewSlice, { persistConfigTag } from './modules/tagsViewSlice'
 import { persistStore, persistReducer } from 'redux-persist'
 import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux'
 
-const persistConfig = {
-  key: 'root', // 可选，用于在localStorage中设置键名
-  storage, // 存储引擎，默认使用localStorage
-  // 其他配置选项...
-}
-
 const store = configureStore({
   reducer: {
-    user: persistReducer<ReturnType<typeof userSlice>>(persistConfig, userSlice),
+    user: persistReducer<ReturnType<typeof userSlice>>(persistConfigUser as any, userSlice),
+    tags: persistReducer<ReturnType<typeof tagsViewSlice>>(persistConfigTag, tagsViewSlice),
   },
   middleware: getDefaultMiddleware =>
     getDefaultMiddleware({

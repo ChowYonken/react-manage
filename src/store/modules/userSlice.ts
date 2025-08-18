@@ -3,6 +3,7 @@ import { userState, UserInfo } from '@/interfaces/common'
 import { RootState, AppDispatch } from '../index'
 import { flattenRoutes, filterMenuModule } from '@/utils/index'
 import storage from '@/utils/storage'
+import localStorage from 'redux-persist/lib/storage' // 默认使用localStorage
 
 const createAppAsyncThunk = createAsyncThunk.withTypes<{
   state: RootState
@@ -37,6 +38,12 @@ export const userSlice = createSlice({
     },
   },
 })
+
+export const persistConfigUser = {
+  key: 'user', // 可选，用于在localStorage中设置键名
+  storage: localStorage, // 存储引擎，默认使用localStorage
+  // 其他配置选项...
+}
 
 export const { setUserInfo, setToken, resetState } = userSlice.actions
 

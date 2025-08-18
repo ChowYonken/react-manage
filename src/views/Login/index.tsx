@@ -46,11 +46,13 @@ const login = memo(() => {
   }
   const getVertifyCode = useMemo(() => {
     return (
-      <img
-        src={`data:image/png;base64,${data?.data?.imageBase64 || ''}`}
-        style={{ width: '106px', height: '38px', cursor: 'pointer' }}
-        onClick={run}
-      ></img>
+      <div style={{ width: '106px', height: '38px', cursor: 'pointer' }}>
+        <img
+          src={`data:image/png;base64,${data?.data?.imageBase64 || ''}`}
+          onClick={run}
+          style={{ width: '100%', height: '100%' }}
+        ></img>
+      </div>
     )
   }, [data, run])
 

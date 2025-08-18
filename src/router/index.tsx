@@ -50,7 +50,7 @@ const router = [
         ),
         loader: () => {
           return {
-            title: 'Dashboard',
+            title: '首页',
             menuCode: 'homePageItem',
           }
         },

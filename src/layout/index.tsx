@@ -2,7 +2,7 @@ import { Outlet, useNavigate } from 'react-router-dom'
 import { Suspense, useEffect } from 'react'
 import { Layout } from 'antd'
 import NavBar from './component/NavBar'
-import TabBar from './component/TabBar'
+import TagsView from './component/TagsView'
 const { Header, Sider, Content } = Layout
 import style from './index.module.less'
 import SideBar from './component/sideBar'
@@ -16,7 +16,7 @@ const LayoutGlobal = () => {
   const token = storage.get('token')
   const navigate = useNavigate()
   useNProgress()
-  const { activeParentKey, activeKey } = useActiveRouter()
+  const { activeParentKey, activeKey, activeTab } = useActiveRouter()
   useEffect(() => {
     const redirect = storage.get('redirect')
     if (!token) {
@@ -34,7 +34,7 @@ const LayoutGlobal = () => {
       <Layout>
         <Header className={style.headerStyle}>
           <NavBar />
-          <TabBar />
+          <TagsView activeTab={activeTab} />
         </Header>
         <Content className={style.contentStyle}>
           <Suspense fallback={<Loading />}>

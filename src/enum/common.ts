@@ -11,3 +11,18 @@ export enum MenuLinkType {
   // 外部
   OUTER = 1,
 }
+
+export enum TabMenuType {
+  // 刷新
+  REFRESH = 0,
+  // 关闭
+  CLOSE = 1,
+  // 关闭其他
+  CLOSE_OTHER = 2,
+  // 关闭全部
+  CLOSE_ALL = 3,
+}
+
+export enum ROUTERSENUM {
+  HOME = '/homePageItem',
+}

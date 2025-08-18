@@ -5,9 +5,11 @@ import { useAppSelector } from '@/store'
 import { useCallback, useEffect, useMemo, useState, memo } from 'react'
 import { IMenu } from '@/interfaces/common'
 import { removePrefix, handleThreeMenu } from '@/utils'
-import { useNavigate, useLocation, useMatches } from 'react-router-dom'
+import { useNavigate, useLocation, useMatches, Link } from 'react-router-dom'
 import { PATH_MAPPING } from '@/router/mapping'
 import { SvgIcon } from '@/components/SvgIcon'
+import { useAppDispatch } from '@/store'
+import { addVisitedViews } from '@/store/modules/tagsViewSlice'
 
 const SideBar = memo(
   ({ activeParentKey, activeKey }: { activeParentKey: string[]; activeKey: string }) => {
@@ -15,6 +17,7 @@ const SideBar = memo(
 
     const { menus } = useAppSelector(state => state.user.userInfo)
     const navigate = useNavigate()
+    const dispatch = useAppDispatch()
 
     // 获取实际路由路径
     const getActualPath = useCallback((menuUrl: string, level: number, parentMenuCode: string) => {
@@ -45,7 +48,7 @@ const SideBar = memo(
 
           if (item.children.length > 1) {
             return {
-              key: actualPath + ',' + item.menuCode,
+              key: actualPath + ',' + item.menuCode + ',' + item.menuName,
               label: item.menuName,
               linktype: item.linkType,
               children: formatterRoutes(item.children, level + 1, parentMenuCode),
@@ -62,7 +65,8 @@ const SideBar = memo(
               parentMenuCode
             )
             return {
-              key: childActualPath + ',' + item.children[0].menuCode,
+              key:
+                childActualPath + ',' + item.children[0].menuCode + ',' + item.children[0].menuName,
               label: item.children[0].menuName,
               linktype: item.linkType,
               level,
@@ -71,7 +75,7 @@ const SideBar = memo(
           }
 
           return {
-            key: actualPath + ',' + item.menuCode,
+            key: actualPath + ',' + item.menuCode + ',' + item.menuName,
             label: item.menuName,
             linktype: item.linkType,
             level,
@@ -85,10 +89,11 @@ const SideBar = memo(
     const getMenuItems = useMemo(() => formatterRoutes(menus), [menus, formatterRoutes])
 
     const onClick: MenuProps['onClick'] = e => {
-      const path = e.key.split(',')[0]
+      const path = e.key.split(',')
       // 去除前缀
-      const finalPath = removePrefix(path, import.meta.env.VITE_APP_BASE_SYS_NAME)
+      const finalPath = removePrefix(path[0], import.meta.env.VITE_APP_BASE_SYS_NAME)
       navigate(finalPath)
+      dispatch(addVisitedViews({ key: finalPath, label: path[2] }))
     }
 
     return (
