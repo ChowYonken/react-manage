@@ -1,7 +1,7 @@
 import style from '../../index.module.less'
 import { Dropdown, Avatar, Flex } from 'antd'
 import type { MenuProps } from 'antd'
-import { UserOutlined } from '@ant-design/icons'
+import DeaultAvatar from '@/assets/icon/svg/avatar.svg?react'
 import storage from '@/utils/storage'
 import { useAppDispatch } from '@/store'
 import { resetState } from '@/store/modules/userSlice'
@@ -37,7 +37,7 @@ const NavBar = memo(() => {
       <Flex align='center' justify='space-between' style={{ height: '100%', width: '100%' }}>
         <Breadcrumb />
         <Dropdown menu={{ items, onClick: handleMenuClick }}>
-          <Avatar icon={<UserOutlined />} />
+          <Avatar icon={<DeaultAvatar />} />
         </Dropdown>
       </Flex>
     </div>
