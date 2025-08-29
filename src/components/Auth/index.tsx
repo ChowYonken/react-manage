@@ -11,6 +11,7 @@ interface AuthProps {
 const Auth: React.FC<AuthProps> = ({ children, menuCode }) => {
   const token = storage.get('token')
   const { flattenRoutes } = useAppSelector(state => state.user.userInfo)
+  // 修复 退出登录后，权限守卫组件仍然显示 NotAuth
   if (!token) return null
   if (flattenRoutes?.some(item => item.menuCode === menuCode)) return children
   return <NotAuth />

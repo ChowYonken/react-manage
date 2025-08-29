@@ -3,3 +3,8 @@ export interface ResponseType<T = any> {
   data: T
   msg: string
 }
+
+export interface BaseParams {
+  pageNum: number
+  pageSize: number
+}

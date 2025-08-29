@@ -14,6 +14,8 @@ const AppMenu = React.lazy(() => import('@/views/system/menu/appMenu/index'))
 const Personal = React.lazy(() => import('@/views/organization/personal/index'))
 const JavaCpn = React.lazy(() => import('@/views/system/codegen/java'))
 const VueCpn = React.lazy(() => import('@/views/system/codegen/vue'))
+const Dictionary = React.lazy(() => import('@/views/system/dictionary/index'))
+const OperationLog = React.lazy(() => import('@/views/log/operationLog/index'))
 
 const router = [
   {
@@ -95,6 +97,23 @@ const router = [
           }
         },
         children: [
+          {
+            path: 'dictionary',
+            loader: () => {
+              return {
+                title: '数据字典',
+                menuCode: 'SystemDictionary',
+              }
+            },
+            handle: {
+              crumb: (data: IBreadcrumbItem) => <span>{data.title}</span>,
+            },
+            element: (
+              <Auth menuCode='GenJava'>
+                <Dictionary />
+              </Auth>
+            ),
+          },
           {
             path: 'codegen',
             loader: () => {
@@ -190,6 +209,37 @@ const router = [
                 ),
               },
             ],
+          },
+        ],
+      },
+      {
+        path: 'log',
+        loader: () => {
+          return {
+            title: '日志管理',
+            menuCode: 'SystemLog',
+          }
+        },
+        handle: {
+          crumb: (data: IBreadcrumbItem) => <span>{data.title}</span>,
+        },
+        children: [
+          {
+            path: 'operation',
+            loader: () => {
+              return {
+                title: '操作日志',
+                menuCode: 'SystemLogOperation',
+              }
+            },
+            handle: {
+              crumb: (data: IBreadcrumbItem) => <span>{data.title}</span>,
+            },
+            element: (
+              <Auth menuCode='SystemLogOperation'>
+                <OperationLog />
+              </Auth>
+            ),
           },
         ],
       },
