@@ -14,7 +14,7 @@ export default {
    */
   get(key: string) {
     const value = localStorage.getItem(key)
-    return value ? JSON.parse(value) : null
+    return ['undefined', 'null', '', null, undefined].includes(value) ? null : JSON.parse(value!)
   },
   /**
    *删除某个值

@@ -2,7 +2,10 @@ import axios from 'axios'
 import { showLoading, hideLoading } from './Loading'
 import { message } from 'antd'
 import storage from '@/utils/storage'
-import {getPathAfterDomain} from '@/utils/index'
+import { getPathAfterDomain } from '@/utils/index'
+import store from '@/store'
+import { resetState } from '@/store/modules/userSlice'
+import { delAllVisitedViews } from '@/store/modules/tagsViewSlice'
 
 const request = axios.create({
   baseURL: '/api',
@@ -36,10 +39,10 @@ request.interceptors.response.use(
       return response
     }
 
-    if (code === 9001) {
-      storage.clear()
-      window.location.href = `/login?redirect=${getPathAfterDomain(window.location.href)}`
-      message.error(msg + '请重新登录')
+    if ([9001, 9004, 0].includes(code)) {
+      store.dispatch(resetState())
+      store.dispatch(delAllVisitedViews())
+      message.error(msg + '，请重新登录')
       return
     }
 
@@ -54,13 +57,13 @@ request.interceptors.response.use(
         // 401: 未登录
         case 401:
           storage.clear()
-          window.location.href = `/login?redirect=${getPathAfterDomain(window.location.href)}`
+          window.location.href = `/${import.meta.env.VITE_APP_BASE_SYS_NAME}/login?redirect=${getPathAfterDomain(window.location.href)}`
           location.reload()
           break
         // 403 token过期
         case 403:
           storage.clear()
-          window.location.href = `/login?redirect=${getPathAfterDomain(window.location.href)}`
+          window.location.href = `/${import.meta.env.VITE_APP_BASE_SYS_NAME}/login?redirect=${getPathAfterDomain(window.location.href)}`
           location.reload()
           break
         // 404请求不存在

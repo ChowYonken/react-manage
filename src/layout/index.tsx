@@ -8,19 +8,17 @@ import style from './index.module.less'
 import SideBar from './component/sideBar'
 import Loading from '@/views/Loading'
 import { Watermark } from 'antd'
-import storage from '@/utils/storage'
 import useNProgress from '@/hooks/useNProgress'
 import { useActiveRouter } from './index'
-
+import { useAppSelector } from '@/store'
 const LayoutGlobal = () => {
-  const token = storage.get('token')
+  const token = useAppSelector(state => state.user.token)
   const navigate = useNavigate()
   useNProgress()
   const { activeParentKey, activeKey, activeTab } = useActiveRouter()
   useEffect(() => {
-    const redirect = storage.get('redirect')
     if (!token) {
-      navigate(`/login?redirect=${redirect}`, {
+      navigate('/login', {
         replace: true,
       })
     }
